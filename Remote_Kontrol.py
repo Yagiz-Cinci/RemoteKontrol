@@ -1,5 +1,5 @@
-import random
-import time
+from random import sample
+from time import sleep
 
 class RemoteKontrol():
 
@@ -79,36 +79,58 @@ class RemoteKontrol():
 
         new_list = []
         print("Channels Searching...")
-        time.sleep(3)
+        sleep(3)
         for each in channels:
             new_list.append(each)
             if(each == "TRT Haber"):
                 print(new_list,"\n")
-                time.sleep(3)
+                sleep(3)
             elif(each == "TRT Çocuk"):
                 print(new_list,"\n")
-                time.sleep(3)
+                sleep(3)
             elif(each == "Dream Türk"):
                 print(new_list,"\n")
-                time.sleep(3)
+                sleep(3)
             elif(each == "EuroStar"):
                 print("Findend Channels;\n",new_list)
 
         #yada burada n seçilmesi durumunda verilen sayı kadar rastgele kanal eklenebilir yada manüel bir şekilde verilen kanal indexleri eklenebilir
-        try:
-            answer = input("Do you add all those channels? y/n")
-            if(answer == "y" or answer == "Y"):
-                print("All channels uploaded!")
-                self.channel_list += new_list
-            elif(answer == "n" or answer == "N"):
-                print("Done...")
-            else:
-                time.sleep(4)
+        while(True):
+            try:
+                answer = input("\nDo you add all those channels? y/n : ")
+                if(answer == "y" or answer == "Y"):
+                    print("........")
+                    sleep(4)
+                    print("All channels uploaded!")
+                    self.channel_list += new_list
+                    break
+                elif(answer == "n" or answer == "N"):
+                    sleep(3)
+                    a = input("You wanna ad some channels? y/n : ")
+                    if((a == "n") or (a == "N")):
+                        sleep(3)
+                        print("Channel add process done...")
+                        break
+                    elif((a == "y") or (a == "Y")):
+                        b = input("Press 1 for add random channel process or Press 2 for add channels by index: ")
+                        if(b == "1"):
+                            try:
+                                c = int(input("Please enter number of channels do you want(Under 100): "))
+                                print(".......")
+                                sleep(3)
+                                random_channel_list = sample(channels, c)
+                                self.channel_list += random_channel_list
+                                print("Random channel add process done.")
+                                sleep(3)
+                                print("Channel List; \n",self.channel_list)
+                                break
+                            except ValueError:
+                                print("You can only enter Numbers!")
+
+            except ValueError:
                 print("Do you add all those channels? y/n")
-        except ValueError:
-            print("Do you add all those channels? y/n")
-            
-    #burda bir hata mevcut eğer ki ses 100 e yada 0 a varırsa tekrardan yükseltilemiyor bir ayar çekmek gerek.
+                break
+
     def volume(self):
 
         print("for quit press 'q'")
@@ -147,8 +169,8 @@ class RemoteKontrol():
                 print("quitted from manuel volume.")
                 break
             else:
-                a = int(a)
                 try:
+                    a = int(a)
                     if(a > 100):
                         print("volume cannot bigger than 100\n volume: ",self.vol)
                     elif(a < 0):
@@ -165,7 +187,7 @@ class RemoteKontrol():
             
 
 kumanda = RemoteKontrol()
-kumanda.volume()
+kumanda.channel_add()
 
 
             
