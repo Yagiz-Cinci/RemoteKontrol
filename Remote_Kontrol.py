@@ -115,25 +115,24 @@ class RemoteKontrol():
         while(True):
             a = input("Press 'u' for volume up and press 'l' for volume down: ")
 
-            if(self.vol<=0):
-                print("volume should equal or bigger than 0")
-                self.vol = 0
-            elif(self.vol>=100):
-                print("volume should equal or lower than 100")
-                self.vol = 100
-            elif((a == "u" or a == "U") and self.vol<=100):
-                self.vol += 1
-                print("Volume %",self.vol)
-                continue
-            elif((a == "l" or a == "L") and self.vol >= 0):
-                self.vol -=1
-                print("Volume %",self.vol)
-                continue
-            elif(a == "q" or a == "Q"):
-                print("volume tune done. Volume: ",self.vol)
-                return self.vol    
+            if((a == "q") or (a == "Q")):
+                print("Volume: ", self.vol)
+                break
+            elif((a == "u" or (a == "U"))):
+                if(self.vol == 100):
+                    print("Volume Cannot Bigger Than % 100")
+                else:
+                    self.vol += 1
+                    print("Volume Now: %",self.vol)
+            elif((a == "l") or (a == "L")):
+                if(self.vol == 0):
+                    print("Volume Cannot Lower Than % 0")
+                else:
+                    self.vol -= 1
+                    print("Volume Now: %",self.vol)
             else:
                 print("...")
+            
 
     def mute_button(self):
         self.vol = 0
@@ -166,7 +165,7 @@ class RemoteKontrol():
             
 
 kumanda = RemoteKontrol()
-kumanda.channel_search()
+kumanda.volume()
 
 
             
