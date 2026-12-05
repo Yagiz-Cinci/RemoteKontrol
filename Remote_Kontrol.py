@@ -3,6 +3,8 @@ from time import sleep
 
 class RemoteKontrol(): #channel managment classı tasarlanacak, channel index kumandada kalıcak channel list managmenta aktarılcak bir kaç yeni özellik ekleyeceğiz, ayrıca 
     # bu classa favori kanallar olsun kanal silme olsun bunun gibi özellikler ekleyeceğiz, ve bunu tv station durumunu kontrol ederek gerçekleştireceğiz.
+    # cm classına mevcut kanal listesinden bir kanalın varlığı sorgulanmak istensin ve bu sorgu işlemini staticmethod tagi ile yapalım.
+    #belki bir decorator class oluşturulabilir remotekontrol klassı için bu sayede bir çok işlemimizde tv_station durumu kontrol edilip ona göre işlem gerçekleştirilebilir.
     def __init__(self, channel_list = ["TRT 1","Show TV","ATV","Kanal D"], Tv_station = 0, vol = 50, channel_index = 0):
        self.channel_list = channel_list
        self.Tv_stiation = Tv_station
@@ -86,13 +88,16 @@ class RemoteKontrol(): #channel managment classı tasarlanacak, channel index ku
                 except ValueError:
                     print("Give a number")
                 
-
+    #kanal değiştirme fonksiyonu eklensin
     def channel_change(self):
         pass       
             
 class ChannelManagment(RemoteKontrol):
+
     def __init__(self, channel_list  = ["TRT 1","Show TV","ATV","Kanal D"], Tv_station = 0, channel_index = 0):
         super().__init__(channel_list, Tv_station, channel_index)
+        self.fav = []
+
         self.channels = [
                         # National General-Interest Broadcast Channels
                         "Star TV", "NOW", "TV8", "Kanal 7", "Beyaz TV", "Teve2", "360", "a2",
@@ -133,7 +138,11 @@ class ChannelManagment(RemoteKontrol):
     def channel_count(self):
         return  f"Your TV has the following number of channels: {len(self.channel_list)}"
 
-
+    #kanal taraması sonucu random kanal ekleme işlemi gerçekleşsin
+    #ve manüel yazarak elle kanal ekleme gerçekleşsin
+    #kanal listesine erişim fonksiyonu getirilsin
+    #kanal silme fonksiyonu getirilsin
+    #kanal favorileme ve favorilenen kanalların bulunduğu bir liste eklensin
     def channel_search(self):
 
         new_list = []
@@ -154,6 +163,7 @@ class ChannelManagment(RemoteKontrol):
                     elif(each == "EuroStar"):
                         print("Findend Channels;\n",new_list)
 
+        print(f"\nChannel Count: {len(self.channels)}")
         while(True):       
             answer = input("\nDo you add all those channels? y/n : ")
             if(answer == "y" or answer == "Y"):
@@ -166,13 +176,34 @@ class ChannelManagment(RemoteKontrol):
                 print("Channel add process done...")
                 print("Channel List: ",self.channel_list)
                 break
+        return self.channel_list
+
+    
+    def random_channel_add(self):
+        new_list = []
+        try:
+            prompt = int(input("How many channels would you like to add? (You can only choose under 102): "))
+
+            if(prompt < len(self.channels)):
+                print(".....")
+                sleep(2)
+                new_list.append(sample(self.channels, prompt))
+                for channel in new_list:
+                    self.channel_list += channel
+                return self.channel_list
+            else:
+                return "You Should Enter Under 102"
+            
+        except ValueError:
+            return "Only Numbers!"
+               
 
 
 
 searcher = ChannelManagment()                     
 kumanda = RemoteKontrol()
 
-print(searcher.channel_count())
+print(searcher.random_channel_add())
 
 
             
