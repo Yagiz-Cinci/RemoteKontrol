@@ -1,7 +1,7 @@
 from random import sample
 from time import sleep
 
-class ChannelManagment():
+class Channel_Managment():
 
     def __init__(self):
         self.channel_list  = ["TRT 1","Show TV","ATV","Kanal D"]
@@ -42,6 +42,8 @@ class ChannelManagment():
                         "ATV Avrupa", "Euro D", "EuroStar"
                         ]        
 
+    def __len__(self):
+        return len(self.channel_list)
 
     def channel_count(self):
         return  f"Your TV has the following number of channels: {len(self.channel_list)}"
@@ -105,6 +107,6 @@ class ChannelManagment():
             print(f"index: {index} Channel: {channel}")
 
 
-cd = ChannelManagment()
-cd.channel_search()
-print(cd.channel_list)
+cd = Channel_Managment()
+#cd.channel_search()
+#print(cd.channel_list)

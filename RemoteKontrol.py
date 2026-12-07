@@ -1,11 +1,15 @@
+from ChannelManagement import Channel_Managment
+
 class RemoteKontrol(): 
     #tüm volume methodları çalışıyor.
     def __init__(self):
        self.channel_index = 0
        self.vol = 50
 
+
     def volume_info(self):
         return f"Volume %{self.vol}"
+
     
     def volume_change(self):
         print("for quit press 'q'")
@@ -31,9 +35,11 @@ class RemoteKontrol():
                 print("...")
         return self.vol
 
+
     def mute_button(self):
         self.vol = 0
         return f"Tv muted, Volume: {self.vol}"
+
 
     def manual_volume(self):
         print("for quit enter 'q' volume now: ",self.vol)
@@ -56,10 +62,40 @@ class RemoteKontrol():
                 except ValueError:
                     print("Give a number")
         return self.vol
+
     
     def channel_change(self):
-        pass       
+
+        print("Press 'u' to go to the next channel, and l to return to the previous channel.")
+        index = 0
+
+        while(True):
+
+            prompt = input("Press q for quit: ")
+            
+            if(prompt == "q" or prompt == "Q"):
+                print(f"Done, Channel now: {Channel_Managment().channel_list[index]}")
+                break
+            else:
+                if(prompt == "u" or prompt == "U"):
+                    if(index < len(Channel_Managment().channel_list) -1):
+                        index += 1
+                        print(f"Channel index: {index} Channel: {Channel_Managment().channel_list[index]}")
+                    else:
+                        index = 0
+                        print(f"Channel index: {index} Channel: {Channel_Managment().channel_list[index]}")
+                elif(prompt == "l" or prompt == "L"):
+                    if(index > 0):
+                        index -= 1
+                        print((f"Channel index: {index} Channel: {Channel_Managment().channel_list[index]}"))
+                    else:
+                        index = len(Channel_Managment().channel_list) -1
+                        print((f"Channel index: {index} Channel: {Channel_Managment().channel_list[index]}"))
+                else:
+                    print("...")
+
+    def channel_enter(self):
+        pass
 
 kumanda = RemoteKontrol()
-kumanda.manual_volume()
-print(kumanda.volume_info())
+kumanda.channel_change()
