@@ -1,10 +1,12 @@
 from ChannelManagement import Channel_Managment
+from Tv import Tv, tv
 
-class RemoteKontrol(): 
+class Remote_Kontrol(): 
     #tüm volume methodları çalışıyor.
     def __init__(self):
+       self.tv = tv 
+       self.vol = tv.vol
        self.channel_index = 0
-       self.vol = 50
 
 
     def volume_info(self):
@@ -63,7 +65,7 @@ class RemoteKontrol():
                     print("Give a number")
         return self.vol
 
-    
+    @Tv.check_Tv
     def channel_change(self):
 
         print("Press 'u' to go to the next channel, and l to return to the previous channel.")
@@ -97,5 +99,6 @@ class RemoteKontrol():
     def channel_enter(self):
         pass
 
-kumanda = RemoteKontrol()
-kumanda.channel_change()
+
+kumanda = Remote_Kontrol()
+print(kumanda.volume_info())
