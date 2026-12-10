@@ -1,18 +1,18 @@
-from ChannelManagement import Channel_Managment
 from Tv import Tv, tv
 
 class Remote_Kontrol(): 
     #tüm volume methodları çalışıyor.
-    def __init__(self):
+    def __init__(self, object):
+       self.object = object
+       self.channel_list = tv.channel_list
        self.tv = tv 
        self.vol = tv.vol
-       self.channel_index = 0
 
-
+    @Tv.check_Tv
     def volume_info(self):
         return f"Volume %{self.vol}"
 
-    
+    @Tv.check_Tv
     def volume_change(self):
         print("for quit press 'q'")
         while(True):
@@ -37,12 +37,12 @@ class Remote_Kontrol():
                 print("...")
         return self.vol
 
-
+    @Tv.check_Tv
     def mute_button(self):
         self.vol = 0
         return f"Tv muted, Volume: {self.vol}"
 
-
+    @Tv.check_Tv
     def manual_volume(self):
         print("for quit enter 'q' volume now: ",self.vol)
 
@@ -76,29 +76,42 @@ class Remote_Kontrol():
             prompt = input("Press q for quit: ")
             
             if(prompt == "q" or prompt == "Q"):
-                print(f"Done, Channel now: {Channel_Managment().channel_list[index]}")
+                print(f"Done, Channel now: {self.channel_list[index]}")
                 break
             else:
                 if(prompt == "u" or prompt == "U"):
-                    if(index < len(Channel_Managment().channel_list) -1):
+                    if(index < len(self.channel_list) -1):
                         index += 1
-                        print(f"Channel index: {index} Channel: {Channel_Managment().channel_list[index]}")
+                        print(f"Channel index: {index} Channel: {self.channel_list[index]}")
                     else:
                         index = 0
-                        print(f"Channel index: {index} Channel: {Channel_Managment().channel_list[index]}")
+                        print(f"Channel index: {index} Channel: {self.channel_list[index]}")
                 elif(prompt == "l" or prompt == "L"):
                     if(index > 0):
                         index -= 1
-                        print((f"Channel index: {index} Channel: {Channel_Managment().channel_list[index]}"))
+                        print((f"Channel index: {index} Channel: {self.channel_list[index]}"))
                     else:
-                        index = len(Channel_Managment().channel_list) -1
-                        print((f"Channel index: {index} Channel: {Channel_Managment().channel_list[index]}"))
+                        index = len(self.channel_list) -1
+                        print((f"Channel index: {index} Channel: {self.channel_list[index]}"))
                 else:
                     print("...")
 
+    @Tv.check_Tv
     def channel_enter(self):
-        pass
+        
+        while(True):
+            try:
+                index = int(input("Enter a channel index: "))
 
+                if(index < len(self.channel_list)):
+                    print(f"Channel: {self.channel_list[index]}")
+                    return self.channel_list[index]
+                else:
+                    print("Entry is out of channel list range")
+            except (ValueError):
+                print("Try numbers")
 
-kumanda = Remote_Kontrol()
-print(kumanda.volume_info())
+       
+
+#kumanda = Remote_Kontrol()
+#kumanda.channel_enter()

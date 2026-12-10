@@ -1,11 +1,14 @@
 from random import sample
 from time import sleep
+from Tv import Tv,tv
 
 class Channel_Managment():
 
-    def __init__(self):
-        self.channel_list  = ["TRT 1","Show TV","ATV","Kanal D"]
-        self.fav = []
+    def __init__(self,object):
+        self.object = object
+        self.tv = tv
+        self.channel_list = tv.channel_list
+        self.fav_channels = tv.fav_channels
         self.channels = [
                         # National General-Interest Broadcast Channels
                         "Star TV", "NOW", "TV8", "Kanal 7", "Beyaz TV", "Teve2", "360", "a2",
@@ -42,13 +45,15 @@ class Channel_Managment():
                         "ATV Avrupa", "Euro D", "EuroStar"
                         ]        
 
+    @Tv.check_Tv
     def __len__(self):
         return len(self.channel_list)
 
+    @Tv.check_Tv
     def channel_count(self):
         return  f"Your TV has the following number of channels: {len(self.channel_list)}"
 
-    
+    @Tv.check_Tv
     def channel_search(self):
         new_list = []
         print("Channels Searching...")
@@ -83,7 +88,8 @@ class Channel_Managment():
                 break
         return self.channel_list
 
-    
+
+    @Tv.check_Tv
     def random_channel_add(self):
         new_list = []
         try:
@@ -92,6 +98,7 @@ class Channel_Managment():
             if(prompt < len(self.channels)):
                 print(".....")
                 sleep(2)
+                print("The process is complete.")
                 new_list.append(sample(self.channels, prompt))
                 for channel in new_list:
                     self.channel_list += channel
@@ -102,11 +109,14 @@ class Channel_Managment():
         except ValueError:
             print("Only Numbers!")
 
+    @Tv.check_Tv
     def show_channel_list(self):
         for index, channel in enumerate(self.channel_list):
             print(f"index: {index} Channel: {channel}")
 
 
-cd = Channel_Managment()
+#cd = Channel_Managment()
 #cd.channel_search()
-#print(cd.channel_list)
+#cd.show_channel_list()
+
+

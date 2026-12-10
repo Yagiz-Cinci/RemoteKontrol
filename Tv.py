@@ -1,9 +1,14 @@
 from functools import wraps
 
 class Tv():
+
+    name = "My TV"
+
     def __init__(self):
         self.Tv_status = True
         self.vol = 80
+        self.channel_list  = ["TRT 1","Show TV","ATV","Kanal D"]
+        self.fav_channels = []
         
         
 
@@ -16,8 +21,21 @@ class Tv():
                 return
             return func(self,*args, **kwargs)
         return wrapper
-    
+
+    @classmethod
+    def change_tvName(cls,name):
+        a = input("Enter New Name: ",name)
+        cls.name = a
+
+    @property
+    def show_tv_status(self):
+        if(self.Tv_status):
+            print("Tv is on")
+        else:
+            print("Tv is close")
+
 
 tv = Tv()
-        
+
+ 
 
