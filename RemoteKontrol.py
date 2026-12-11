@@ -2,11 +2,11 @@ from Tv import Tv, tv
 
 class Remote_Kontrol(): 
     #tüm volume methodları çalışıyor.
-    def __init__(self, object):
-       self.object = object
-       self.channel_list = tv.channel_list
+    def __init__(self, unit):
+       self.unit = unit
+       self.channel_list = unit.channel_list
        self.tv = tv 
-       self.vol = tv.vol
+       self.vol = unit.vol
 
     @Tv.check_Tv
     def volume_info(self):
@@ -113,5 +113,3 @@ class Remote_Kontrol():
 
        
 
-#kumanda = Remote_Kontrol()
-#kumanda.channel_enter()

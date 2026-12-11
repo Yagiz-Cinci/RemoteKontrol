@@ -4,11 +4,11 @@ from Tv import Tv,tv
 
 class Channel_Managment():
 
-    def __init__(self,object):
-        self.object = object
+    def __init__(self,unit):
+        self.unit = unit
         self.tv = tv
-        self.channel_list = tv.channel_list
-        self.fav_channels = tv.fav_channels
+        self.channel_list = unit.channel_list
+        self.fav_channels = unit.fav_channels
         self.channels = [
                         # National General-Interest Broadcast Channels
                         "Star TV", "NOW", "TV8", "Kanal 7", "Beyaz TV", "Teve2", "360", "a2",
@@ -95,7 +95,7 @@ class Channel_Managment():
         try:
             prompt = int(input(f"How many channels would you like to add? (You can only choose under {len(self.channels)}): "))
 
-            if(prompt < len(self.channels)):
+            if((prompt < len(self.channels)) and (prompt > 0)):
                 print(".....")
                 sleep(2)
                 print("The process is complete.")
@@ -104,7 +104,7 @@ class Channel_Managment():
                     self.channel_list += channel
                 return self.channel_list
             else:
-                print("You Should Enter Under 102")
+                print("You Should Enter number Between(1,102)")
             
         except ValueError:
             print("Only Numbers!")
@@ -115,8 +115,5 @@ class Channel_Managment():
             print(f"index: {index} Channel: {channel}")
 
 
-#cd = Channel_Managment()
-#cd.channel_search()
-#cd.show_channel_list()
 
 
