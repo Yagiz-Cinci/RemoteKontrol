@@ -121,7 +121,7 @@ class Channel_Managment():
         
         while(True):
             try:
-                prompt = int(input("Press 0 for index-based deletion and 1 for deletion based on channel name: "))
+                prompt = int(input("\nPress 0 for index-based deletion and 1 for deletion based on channel name: "))
                 match (prompt):
                     case 0:
                         prompt2 = int(input("Give That Channel's index: "))
@@ -135,4 +135,35 @@ class Channel_Managment():
                     case _:
                         print("...")
             except (ValueError,IndexError):
-                    print("Out of list range! or wrong value")
+                    print("Out of list range! or wrong value!")
+
+
+    @Tv.check_Tv
+    def add_fav(self):
+        self.show_channel_list()
+
+        while(True):
+
+            try:
+                prompt = int(input("\nPress 0 for index-based fav channel addition and 1 for name-based: "))
+
+                match prompt:
+                    case 0:
+                        prompt2 = int(input("Give a channel index: "))
+                        self.fav_channels.append(self.channel_list[prompt2])
+                        print(f"Channel added To favorite channel list ({self.channel_list[prompt2]})")
+                        return self.fav_channels
+                    case 1:
+                        prompt3 = input("Enter channel name: ")
+                        self.fav_channels.append(self.channel_list.index(prompt3))
+                        print(f"Channel added To favorite channel list ({prompt3})")
+                        return self.fav_channels
+                    case _:
+                        print("...")
+
+            except (ValueError, IndexError):
+                print("Out of range or wrong value!")
+
+    @Tv.check_Tv
+    def show_fav_list(self):
+        print(f"Favorite channel List: {self.fav_channels}")
