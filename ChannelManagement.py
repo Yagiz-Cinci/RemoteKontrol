@@ -114,6 +114,25 @@ class Channel_Managment():
         for index, channel in enumerate(self.channel_list):
             print(f"index: {index} Channel: {channel}")
 
+    @Tv.check_Tv
+    def remove_channel(self):
+        self.show_channel_list()
 
-
-
+        
+        while(True):
+            try:
+                prompt = int(input("Press 0 for index-based deletion and 1 for deletion based on channel name: "))
+                match (prompt):
+                    case 0:
+                        prompt2 = int(input("Give That Channel's index: "))
+                        print(f"Channel was deleted... ({self.channel_list.pop(prompt2)})")
+                        return self.channel_list
+                    case 1:
+                        prompt3 = input("Channel Name: ")
+                        print(f"Channel was deleted... ({prompt3})")
+                        self.channel_list.remove(prompt3)
+                        return self.channel_list
+                    case _:
+                        print("...")
+            except (ValueError,IndexError):
+                    print("Out of list range! or wrong value")
