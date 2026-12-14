@@ -33,3 +33,7 @@ cd = Channel_Managment(tv)
 #cd.add_fav()
 #cd.show_fav_list()
 
+tv.power_button()
+rk.mute_button()
+cd.show_channel_list()
+rk.mute_button()

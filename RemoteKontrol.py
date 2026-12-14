@@ -3,10 +3,11 @@ from Tv import Tv, tv
 class Remote_Kontrol(): 
     
     def __init__(self, unit):
-       self.unit = unit
-       self.channel_list = unit.channel_list
-       self.tv = tv 
-       self.vol = unit.vol
+        self.unit = unit
+        self.channel_list = unit.channel_list
+        self.tv = tv 
+        self.vol = unit.vol
+        self.previous_vol = self.vol
 
     @Tv.check_Tv
     def volume_info(self):
@@ -39,8 +40,16 @@ class Remote_Kontrol():
 
     @Tv.check_Tv
     def mute_button(self):
-        self.vol = 0
-        return f"Tv muted, Volume: {self.vol}"
+
+        if(self.vol != 0):
+            self.vol = 0
+            print("Tv muted. '%{}'".format(self.vol))
+            return self.vol
+        elif(self.vol == 0):
+            self.vol += self.previous_vol
+            print("Mute unlock '%{}'".format(self.vol))
+            return self.vol
+            
 
     @Tv.check_Tv
     def manual_volume(self):

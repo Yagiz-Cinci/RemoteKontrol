@@ -6,7 +6,7 @@ class Tv():
 
     def __init__(self):
         self.Tv_status = False
-        self.vol = 80
+        self.vol = 70
         self.channel_list  = ["TRT 1","Show TV","ATV","Kanal D"]
         self.fav_channels = []
         
@@ -22,16 +22,18 @@ class Tv():
         return wrapper
 
     @classmethod
-    def change_tvName(cls,name):
-        a = input("Enter New Name: ",name)
+    def change_tvName(cls,):
+        a = input("Enter New Name: ")
         cls.name = a
 
     @property
     def show_tv_status(self):
         if(self.Tv_status):
             print("Tv is on")
+            return "On"
         else:
             print("Tv is close")
+            return "Close"
 
     def power_button(self):
         if(self.Tv_status == False):
@@ -42,6 +44,8 @@ class Tv():
             self.Tv_status = False
             print("Tv are Closed")
             return self.Tv_status
+
+
             
         
 
