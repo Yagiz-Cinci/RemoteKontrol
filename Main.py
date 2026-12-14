@@ -1,4 +1,4 @@
-from Tv import Tv
+from Tv import tv
 from RemoteKontrol import Remote_Kontrol
 from ChannelManagement import Channel_Managment
 
@@ -11,7 +11,7 @@ gain practical experience, and further improve my programming skills
 
 """
 
-tv = Tv()
+
 rk = Remote_Kontrol(tv)
 cd = Channel_Managment(tv)
 
@@ -32,3 +32,4 @@ cd = Channel_Managment(tv)
 #cd.remove_channel()
 #cd.add_fav()
 #cd.show_fav_list()
+

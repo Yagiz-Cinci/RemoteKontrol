@@ -5,7 +5,7 @@ class Tv():
     name = "My TV"
 
     def __init__(self):
-        self.Tv_status = True
+        self.Tv_status = False
         self.vol = 80
         self.channel_list  = ["TRT 1","Show TV","ATV","Kanal D"]
         self.fav_channels = []
@@ -33,10 +33,22 @@ class Tv():
         else:
             print("Tv is close")
 
+    def power_button(self):
+        if(self.Tv_status == False):
+            self.Tv_status = True
+            print("Tv are opened")
+            return self.Tv_status
+        else:
+            self.Tv_status = False
+            print("Tv are Closed")
+            return self.Tv_status
+            
+        
+
 
 tv = Tv()
 
-print(tv.name)
+
 
  
 
