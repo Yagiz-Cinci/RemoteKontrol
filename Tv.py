@@ -11,7 +11,6 @@ class Tv():
         self.fav_channels = []
         
         
-
     @staticmethod    
     def check_Tv(func):
         @wraps(func)
@@ -36,6 +35,8 @@ class Tv():
 
 
 tv = Tv()
+
+print(tv.name)
 
  
 

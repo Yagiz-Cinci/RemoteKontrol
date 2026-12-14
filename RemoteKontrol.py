@@ -1,7 +1,7 @@
 from Tv import Tv, tv
 
 class Remote_Kontrol(): 
-    #tüm volume methodları çalışıyor.
+    
     def __init__(self, unit):
        self.unit = unit
        self.channel_list = unit.channel_list
