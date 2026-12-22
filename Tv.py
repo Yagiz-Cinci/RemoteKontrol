@@ -45,7 +45,8 @@ class Tv():
             print("Tv are Closed")
             return self.Tv_status
 
-
+    def show_tvName(self):
+        print(self.name)
             
         
 
